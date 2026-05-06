@@ -1,8 +1,8 @@
-# 项目名称
+# Project Name
 
 Research on Model Extraction Attacks and Defense Methods for Graph Neural Networks
 
-## 项目描述
+# Project Description
 
 ## Research Background
 
@@ -46,8 +46,9 @@ To address the issues of low detection accuracy in in-process defense and insuff
 
 **Experimental results:** Against the attack method proposed in this thesis, the proposed defense method achieves significantly higher F1 scores than three baseline methods in the in-process defense phase. In the post-hoc defense phase, under most experimental configurations, the difference between the true positive rate and false positive rate of fingerprint identification remains stable in a high range of 40%–70%, ensuring that fingerprints can be effectively transferred to surrogate models while significantly reducing the risk of false positives for unrelated models.
 
-## Project Directory 
+# Project Directory 
 
+```text
 CGNNStealer/
 ├── attack_methods/
 │   ├── attack_zero.py              # Attack with PD data
@@ -92,36 +93,36 @@ CGNNStealer/
 │   ├── memory.py
 │   ├── target_util.py
 │   └── util.py
-├── requirements.txt                 # Python dependencies list
-├── cli_parser.py                   # Hyperparameters
+├── requirements.txt
+├── cli_parser.py
 ├── main_active_defense.py
 ├── main_attack.py
 ├── main_passive_defense.py
 ├── train_target.py
-└── README.md                       # Project documentation
+└── README.md
+```
 
-## Bash Commands to Run the Project
+# Bash Commands to Run the Project
 
-### Environment Setup
+## Environment Setup
 
 The experiments were conducted on a server equipped with 8 CPU cores, 32 GB of RAM, and an L40 GPU. The code was implemented using the PyTorch 3.9.19 framework and executed with CUDA 12.2 drivers.
 
-# Create a virtual environment (for Python projects)
+## Create a virtual environment (for Python projects)
 python3 -m venv venv
-source venv/bin/activate  # Linux/macOS
-# venv\Scripts\activate   # Windows
+source venv\Scripts\activate   # Windows
 
-# Install dependencies
+## Install dependencies
 pip install -r requirements.txt
 
-# Train target model
+## Train target model
 python train_target.py --transductive --target-model MPNN --dataset cora --gnn gcn --lr 0.0005  --hidden-dim 256 --num-layers 2 --dropout 0.5 --target-seed 42
 
-# My Attack
+## My Attack
 python main_attack.py --transductive --target-model MPNN --dataset cora --target-gnn gcn --target-hidden-size 256 --target-num-layers 2 --dropout 0.5 --surrogate-model MPNN --ln --bn --res --surrogate-hidden-size 128 --surrogate-num-layers 3 --surrogate-lr 0.0005  --s-step 10 --g-step 5 --experiment-type my_attack --replay-every 5 --log-detail
 
-# Active Defense
+## Active Defense
 python main_active_defense.py --transductive --target-model MPNN --dataset cora --target-gnn gcn --target-hidden-size 256 --target-num-layers 2 --defense-method my_detection --log-detail --load-data
 
-# Passive Defense
+## Passive Defense
 python main_passive_defense.py --transductive --target-model MPNN --dataset pubmed --target-gnn gcn --target-hidden-size 256 --target-num-layers 2 --positive-seed 101 --negative-seed 42 --node-budget 1 --edge-budget 1 --my-finger-epochs 2 --encode-option 0 --defense-method my_fingerprinting
