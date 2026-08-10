@@ -114,10 +114,6 @@ if __name__ == '__main__':
                 args.target_model, args.target_gnn, args.target_num_layers, args.target_hidden_size, args.target_seed)
 
     """
-    创建日志
-    """
-
-    """
     日志保存路径
     """
     LOG_SAVE_PATH = '%s/%s/%s_%s_%s/%s/%s/%s_%s_%s_%s_%s/%s_%s_%s_%s_%s/'%(args.log_type, args.dataset,int(args.train_size*10), int(args.test_size*10), int(args.val_size*10), args.model_type,\
